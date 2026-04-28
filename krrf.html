@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KRRF — Kruger Rhino Renaissance Foundation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #3B6D11;
+    --green-light: #639922;
+    --green-pale: #EAF3DE;
+    --teal: #1D9E75;
+    --teal-pale: #E1F5EE;
+    --amber: #BA7517;
+    --amber-pale: #FAEEDA;
+    --stone: #f7f5f0;
+    --ink: #1e1c18;
+    --ink-mid: #4a4844;
+    --ink-soft: #7a7874;
+    --rule: rgba(0,0,0,0.1);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--stone);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 48px;
+    height: 64px;
+    background: rgba(247,245,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links {
+    display: flex; gap: 32px; align-items: center;
+    list-style: none;
+  }
+  .nav-links a {
+    font-size: 13px; font-weight: 500; color: var(--ink-soft);
+    text-decoration: none; letter-spacing: 0.04em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--green); }
+  .nav-cta {
+    font-size: 13px; font-weight: 500;
+    padding: 8px 20px;
+    background: var(--green);
+    color: #fff !important;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--green-light) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    margin-top: 64px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: 50vh;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 56px 64px 56px 72px;
+    background: var(--stone);
+  }
+  .hero-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.14em;
+    color: var(--green-light);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(40px, 4.5vw, 68px);
+    font-weight: 700;
+    line-height: 1.08;
+    color: var(--ink);
+    margin-bottom: 24px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--green);
+  }
+  .hero-subtitle {
+    font-size: 17px;
+    font-weight: 300;
+    line-height: 1.65;
+    color: var(--ink-mid);
+    max-width: 420px;
+    margin-bottom: 40px;
+  }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--green);
+    color: #fff;
+    font-size: 14px; font-weight: 500;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    padding: 14px 32px;
+    border: 1.5px solid var(--ink);
+    color: var(--ink);
+    font-size: 14px; font-weight: 500;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--green); color: var(--green); transform: translateY(-1px); }
+
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-right img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+  }
+  .hero-right-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to right, rgba(247,245,240,0.25) 0%, transparent 30%);
+  }
+  .hero-stat-strip {
+    position: absolute; bottom: 32px; left: 32px; right: 32px;
+    display: flex; gap: 1px;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .stat-box {
+    flex: 1; padding: 16px 20px;
+    background: rgba(30,28,24,0.75);
+    backdrop-filter: blur(8px);
+    text-align: center;
+  }
+  .stat-box:first-child { border-radius: 12px 0 0 12px; }
+  .stat-box:last-child { border-radius: 0 12px 12px 0; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px; font-weight: 700;
+    color: #fff;
+  }
+  .stat-label { font-size: 11px; color: rgba(255,255,255,0.6); margin-top: 2px; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 96px 72px; }
+  .section-eyebrow {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.14em; text-transform: uppercase;
+    color: var(--green-light);
+    margin-bottom: 12px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 3vw, 44px);
+    font-weight: 700; line-height: 1.15;
+    color: var(--ink);
+    margin-bottom: 20px;
+  }
+  .section-body {
+    font-size: 16px; font-weight: 300;
+    line-height: 1.75; color: var(--ink-mid);
+    max-width: 640px;
+  }
+
+  /* ── MISSION ── */
+  .mission {
+    background: #fff;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 80px; align-items: center;
+    padding: 96px 72px;
+  }
+  .mission-images {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 200px;
+    gap: 12px;
+  }
+  .mission-img-tall {
+    grid-row: 1 / 3;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mission-img-sm {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .mission-img-tall img,
+  .mission-img-sm img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.5s ease;
+  }
+  .mission-img-tall:hover img,
+  .mission-img-sm:hover img { transform: scale(1.04); }
+  .mission-quote {
+    margin-top: 28px;
+    padding: 20px 24px;
+    border-left: 3px solid var(--green);
+    background: var(--green-pale);
+    border-radius: 0 8px 8px 0;
+  }
+  .mission-quote p {
+    font-family: 'Playfair Display', serif;
+    font-size: 15px; font-style: italic;
+    line-height: 1.65; color: var(--ink);
+  }
+
+  /* ── PILLARS ── */
+  .pillars { background: var(--stone); }
+  .pillars-header { margin-bottom: 52px; }
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .pillar-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--rule);
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .pillar-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.08);
+  }
+  .pillar-img {
+    width: 100%; height: 220px;
+    object-fit: cover; display: block;
+  }
+  .pillar-body { padding: 28px; }
+  .pillar-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .tag-protect { background: var(--green-pale); color: var(--green); }
+  .tag-populate { background: var(--teal-pale); color: var(--teal); }
+  .tag-prevent { background: var(--amber-pale); color: var(--amber); }
+  .pillar-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px; font-weight: 700;
+    color: var(--ink); margin-bottom: 10px;
+  }
+  .pillar-desc { font-size: 14px; font-weight: 300; color: var(--ink-mid); line-height: 1.7; }
+  .pillar-partner {
+    margin-top: 20px; padding-top: 16px;
+    border-top: 1px solid var(--rule);
+    font-size: 12px; color: var(--ink-soft);
+  }
+  .pillar-partner strong { color: var(--ink); font-weight: 500; }
+
+  /* ── RHINO GALLERY ── */
+  .rhino-section {
+    background: var(--ink);
+    padding: 96px 72px;
+    color: #fff;
+  }
+  .rhino-section .section-eyebrow { color: rgba(99,153,34,0.9); }
+  .rhino-section .section-title { color: #fff; }
+  .rhino-section .section-body { color: rgba(255,255,255,0.6); }
+  .rhino-gallery {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 320px 200px;
+    gap: 12px;
+    margin-top: 48px;
+  }
+  .rg-main {
+    grid-row: 1 / 3;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .rg-sm {
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .rg-main img, .rg-sm img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.6s ease;
+  }
+  .rg-main:hover img, .rg-sm:hover img { transform: scale(1.04); }
+  .rhino-pull {
+    margin-top: 48px;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: center;
+  }
+  .rhino-pull-quote {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 2.5vw, 32px);
+    font-style: italic;
+    line-height: 1.4;
+    color: #fff;
+  }
+  .rhino-pull-body {
+    font-size: 15px; font-weight: 300;
+    line-height: 1.75; color: rgba(255,255,255,0.65);
+  }
+
+  /* ── COMMUNITY ── */
+  .community {
+    background: #fff;
+    padding: 72px 72px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .community-text .section-body { margin-bottom: 32px; }
+  .community-photos {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .community-photo {
+    border-radius: 12px;
+    overflow: hidden;
+    aspect-ratio: 4/5;
+  }
+  .community-photo img {
+    width: 100%; height: 100%;
+    object-fit: cover; display: block;
+    transition: transform 0.5s ease;
+  }
+  .community-photo:hover img { transform: scale(1.05); }
+  .community-photo:first-child { margin-top: 32px; }
+
+  /* ── PARTNERS ── */
+  .partners { background: var(--stone); text-align: center; }
+  .partners-title { margin-bottom: 48px; }
+  .partners-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    max-width: 760px;
+    margin: 0 auto;
+  }
+  .partner-chip {
+    padding: 10px 24px;
+    background: #fff;
+    border: 1px solid var(--rule);
+    border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    color: var(--ink-mid);
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .partner-chip:hover { border-color: var(--green); color: var(--green); }
+
+  /* ── CONTACT ── */
+  .contact {
+    background: #fff;
+    padding: 96px 72px;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-inner {
+    max-width: 860px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .contact-left {}
+  .contact-left .section-title { color: var(--ink); margin-bottom: 16px; }
+  .contact-left .section-body { color: var(--ink-mid); margin-bottom: 40px; }
+  .contact-detail {
+    display: flex; align-items: flex-start; gap: 16px;
+    margin-bottom: 28px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .contact-detail:last-child { border-bottom: none; margin-bottom: 0; padding-bottom: 0; }
+  .contact-icon {
+    width: 44px; height: 44px;
+    background: var(--green-pale);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+    color: var(--green);
+  }
+  .contact-detail-text { font-size: 14px; color: var(--ink-mid); padding-top: 4px; }
+  .contact-detail-text strong { display: block; font-size: 12px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 4px; }
+  .contact-detail-text a { color: var(--ink); text-decoration: none; font-weight: 500; transition: color 0.2s; }
+  .contact-detail-text a:hover { color: var(--green); }
+  .contact-right {}
+  .contact-accred {
+    background: var(--stone);
+    border-radius: 16px;
+    padding: 36px;
+    border: 1px solid var(--rule);
+  }
+  .contact-accred-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+  .contact-accred-sub {
+    font-size: 13px; color: var(--ink-soft);
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .accred-row {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .accred-row:last-child { border-bottom: none; padding-bottom: 0; }
+  .accred-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--green);
+    flex-shrink: 0;
+  }
+  .accred-label { font-size: 13px; color: var(--ink-mid); }
+  .accred-label strong { font-weight: 500; color: var(--ink); display: block; margin-bottom: 1px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 32px 72px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: #fff;
+  }
+  .footer-reg { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.35); }
+
+  /* ── FADE-IN ANIMATION ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 960px) {
+    nav { padding: 0 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-right { height: 50vw; }
+    .hero-left { padding: 48px 24px; }
+    section, .mission, .rhino-section, .community, .contact, footer { padding: 64px 24px; }
+    .mission, .community, .contact { grid-template-columns: 1fr; gap: 40px; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .rhino-gallery { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .rg-main { grid-row: auto; grid-column: 1 / -1; height: 280px; }
+    .rg-sm { height: 180px; }
+    .rhino-pull { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+    footer { flex-direction: column; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KRRF</a>
+  <ul class="nav-links">
+    <li><a href="#mission">Mission</a></li>
+    <li><a href="#pillars">Strategy</a></li>
+    <li><a href="#community">Community</a></li>
+    <li><a href="#partners">Partners</a></li>
+    <li><a href="#contact" class="nav-cta">Contact us</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home" style="padding:0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow">Kruger Rhino Renaissance Foundation</p>
+    <h1 class="hero-title">Renaissance,<br><em>Recovery</em><br>&amp; Resilience</h1>
+    <p class="hero-subtitle">Driving the rebuilding of Kruger's rhino population through collaborative, integrated, and community-led action.</p>
+    <div class="hero-actions">
+      <a href="#mission" class="btn-primary">Our mission</a>
+      <a href="#contact" class="btn-outline">Get in touch</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="assets\pexels-s-k-2148978646-30381110.jpg" alt="Rhino grazing at dusk in the bush">
+    <div class="hero-right-overlay"></div>
+    <div class="hero-stat-strip">
+      <div class="stat-box">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Pillars</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">8</div>
+        <div class="stat-label">Partners</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-num">1</div>
+        <div class="stat-label">Mission</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission" style="padding:96px 72px;">
+  <div class="mission-images fade-up">
+    <div class="mission-img-tall">
+      <img src="assets\pexels-marcus-frieze-2153906868-33017563.jpg" alt="Rhino mother and calf crossing a dirt road">
+    </div>
+    <div class="mission-img-sm">
+      <img src="assets\Low Res_GWF Shoot_February 2019_A Ritchie-2435.jpg" alt="Child smiling in school uniform">
+    </div>
+    <div class="mission-img-sm">
+      <img src="assets\Low Res_GWF Shoot_February 2019_A Ritchie-2420.jpg" alt="Child at a computer">
+    </div>
+  </div>
+  <div class="fade-up">
+    <p class="section-eyebrow">Our mission</p>
+    <h2 class="section-title">Conservation starts with community</h2>
+    <p class="section-body">We believe tourism resilience in the Greater Kruger region is inseparable from the socio-economic stability of surrounding communities. To protect the rhino, we must change the economic reality of the people living alongside them.</p>
+    <div class="mission-quote">
+      <p>"We don't need more fences; we need more residents with an income link to the tourism and conservation economy."</p>
+    </div>
+  </div>
+</section>
+
+<!-- RHINO GALLERY -->
+<section class="rhino-section" id="rhinos">
+  <div class="fade-up" style="max-width:640px;">
+    <p class="section-eyebrow">The species we serve</p>
+    <h2 class="section-title">Restoring Kruger's rhino population</h2>
+    <p class="section-body">The rhino is not simply an animal — it is the cornerstone of an entire tourism and conservation economy. Every rhino lost represents a compounding loss for both biodiversity and the communities that depend on it.</p>
+  </div>
+  <div class="rhino-gallery fade-up">
+    <div class="rg-main">
+      <img src="assets\pexels-mark-de-jong-1534241-7023563.jpg" alt="Two rhinos walking through the bush">
+    </div>
+    <div class="rg-sm">
+      <img src="assets\pexels-marcus-frieze-2153906868-33017563.jpg" alt="Rhino mother and calf">
+    </div>
+    <div class="rg-sm">
+      <img src="assets\pexels-ratul-cr-1595608110-32341041.jpg" alt="Rhinos resting under trees">
+    </div>
+    <div class="rg-sm">
+      <img src="assets\pexels-ratul-cr-1595608110-32341041.jpg" alt="Rhino herd in the wild">
+    </div>
+    <div class="rg-sm">
+      <img src="assets\pexels-s-k-2148978646-30381110.jpg" alt="Close-up of rhino grazing">
+    </div>
+  </div>
+  <div class="rhino-pull fade-up">
+    <p class="rhino-pull-quote">"Every rhino that disappears from Kruger diminishes what makes this landscape irreplaceable."</p>
+    <p class="rhino-pull-body">Our approach addresses the full ecosystem of threat — from the technology that deters poachers at the perimeter, to the training of skilled trackers who monitor populations, to the economic alternatives that reduce the community's vulnerability to criminal networks.</p>
+  </div>
+</section>
+
+<!-- STRATEGY PILLARS -->
+<section class="pillars" id="pillars">
+  <div class="pillars-header fade-up">
+    <p class="section-eyebrow">Strategic framework</p>
+    <h2 class="section-title">Our three pillars of action</h2>
+  </div>
+  <div class="pillars-grid">
+    <div class="pillar-card fade-up">
+      <img class="pillar-img" src="assets\pexels-mark-de-jong-1534241-7023563.jpg" alt="Rhinos in the wild">
+      <div class="pillar-body">
+        <span class="pillar-tag tag-protect">Protect</span>
+        <h3 class="pillar-name">Deploying smart technology</h3>
+        <p class="pillar-desc">Deploying cutting-edge digital infrastructure and sensor technology to create "smart" conservation areas with real-time surveillance and predictive analytics to deter poaching before it reaches the gate.</p>
+        <p class="pillar-partner">Partner: <strong>Connected Conservation</strong></p>
+      </div>
+    </div>
+    <div class="pillar-card fade-up" style="transition-delay:0.1s;">
+      <img class="pillar-img" src="assets\pexels-marcus-frieze-2153906868-33017563.jpg" alt="Rhino with calf">
+      <div class="pillar-body">
+        <span class="pillar-tag tag-populate">Populate</span>
+        <h3 class="pillar-name">Building safe havens</h3>
+        <p class="pillar-desc">Establishing secure safe havens for rhino reintroduction by training skilled monitors and rangers. Restoring the ancient indigenous skill of tracking to provide the human capital for rhino monitoring and management.</p>
+        <p class="pillar-partner">Partner: <strong>Tracker Academy</strong></p>
+      </div>
+    </div>
+    <div class="pillar-card fade-up" style="transition-delay:0.2s;">
+      <img class="pillar-img" src="assets\Low Res_GWF Shoot_February 2019_A Ritchie-2020.jpg" alt="Youth in a digital classroom">
+      <div class="pillar-body">
+        <span class="pillar-tag tag-prevent">Prevent</span>
+        <h3 class="pillar-name">Empowering local youth</h3>
+        <p class="pillar-desc">Empowering local youth through skills development and economic pathways, creating "payroll links" to the tourism economy and reducing vulnerability to illegal syndicates through rural education and digital literacy.</p>
+        <p class="pillar-partner">Partner: <strong>Good Work Foundation</strong></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="community" id="community" style="padding:96px 72px;">
+  <div class="community-text fade-up">
+    <p class="section-eyebrow">Community impact</p>
+    <h2 class="section-title">The next generation of conservationists</h2>
+    <p class="section-body">The children of the Greater Kruger communities are not bystanders to this crisis — they are its solution. By bridging the gap between school and the conservation economy, we are building a generation with a genuine stake in the survival of the rhino.</p>
+    <a href="#contact" class="btn-primary">Partner with us</a>
+  </div>
+  <div class="community-photos fade-up">
+    <div class="community-photo">
+      <img src="assets\Low Res_GWF Shoot_February 2019_A Ritchie--7.jpg" alt="Young children learning on tablets together">
+    </div>
+    <div class="community-photo">
+      <img src="assets\Low Res_GWF Shoot_February 2019_A Ritchie-1878.jpg" alt="Child focused on tablet screen">
+    </div>
+    <div class="community-photo" style="margin-top:0;">
+      <img src="assets\Low Res_GWF Shoot_February 2019_A Ritchie-6300.jpg" alt="Girl with thumbs up in class">
+    </div>
+    <div class="community-photo">
+      <img src="assets\Low Res_GWF Shoot_February 2019_A Ritchie-2017.jpg" alt="Students in digital classroom">
+    </div>
+  </div>
+</section>
+
+<!-- PARTNERS -->
+<section class="partners" id="partners">
+  <p class="section-eyebrow">Our network</p>
+  <h2 class="section-title partners-title">Partners &amp; supporters</h2>
+  <div class="partners-grid fade-up">
+    <span class="partner-chip">South African National Parks (SANParks)</span>
+    <span class="partner-chip">TBCSA</span>
+    <span class="partner-chip">Jozi My Jozi</span>
+    <span class="partner-chip">Good Work Foundation</span>
+    <span class="partner-chip">Tracker Academy</span>
+    <span class="partner-chip">Connected Conservation</span>
+    <span class="partner-chip">African Parks</span>
+    <span class="partner-chip">Peace Parks Foundation</span>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner fade-up">
+    <div class="contact-left">
+      <p class="section-eyebrow">Contact</p>
+      <h2 class="section-title">Get in touch</h2>
+      <p class="section-body">For funding enquiries, partnership discussions, or due diligence verification, we welcome direct contact from organisations aligned with our mission.</p>
+      <div class="contact-detail">
+        <div class="contact-icon">✉</div>
+        <div class="contact-detail-text">
+          <strong>Email</strong>
+          <a href="mailto:info@krrf.org.za">info@krrf.org.za</a>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon">◎</div>
+        <div class="contact-detail-text">
+          <strong>Region</strong>
+          Greater Kruger, Limpopo &amp; Mpumalanga, South Africa
+        </div>
+      </div>
+    </div>
+    <div class="contact-right">
+      <div class="contact-accred">
+        <div class="contact-accred-title">About this organisation</div>
+        <div class="contact-accred-sub">KRRF is a registered non-profit foundation operating in the Greater Kruger region. The following details are available to funders and partners upon request.</div>
+        <div class="accred-row">
+          <div class="accred-dot"></div>
+          <div class="accred-label"><strong>Legal status</strong>Registered Non-Profit Organisation, South Africa</div>
+        </div>
+        <div class="accred-row">
+          <div class="accred-dot"></div>
+          <div class="accred-label"><strong>Focus area</strong>Conservation, community development &amp; anti-poaching</div>
+        </div>
+        <div class="accred-row">
+          <div class="accred-dot"></div>
+          <div class="accred-label"><strong>Operating region</strong>Greater Kruger National Park, South Africa</div>
+        </div>
+        <div class="accred-row">
+          <div class="accred-dot"></div>
+          <div class="accred-label"><strong>Documentation</strong>Available on request — financials, registration &amp; governance</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-logo">KRRF</span>
+  <span class="footer-reg">Kruger Rhino Renaissance Foundation</span>
+  <span class="footer-copy">© 2025 · All rights reserved</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
